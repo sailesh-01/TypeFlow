@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="color-scheme" content="dark" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Typeflow</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="window-shell">
+    <header class="app-header">
+      <div class="brand">
+        <img src="../assets/icon.png" alt="Typeflow logo" class="brand-icon" />
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>Typeflow</h1>
+            <span class="badge">v0.1.0</span>
+            <span class="badge status-badge" id="trayBadge">Tray Active</span>
+            <button type="button" class="badge persona-badge" id="personaBadge" title="Active Personality: Normal (Click to change)">👤 Normal</button>
+          </div>
+          <p class="brand-desc">Hardware-level typing emulation for paste-restricted fields</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="openGuide" type="button" class="btn btn-subtle header-guide-btn" title="How It Works & User Guide">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811V2.828zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v10.932c-.917-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492V2.687zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783z"/>
+          </svg>
+          <span>Guide</span>
+        </button>
+        <button id="openAbout" type="button" class="btn btn-subtle header-about-btn" title="About Typeflow & Privacy Policy">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+            <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/>
+          </svg>
+          <span>About</span>
+        </button>
+        <button id="openSettings" type="button" class="btn btn-secondary header-settings-btn" title="Open Settings (Safety, Authenticity, IDE, Audio)">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z"/>
+            <path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115l.094-.319z"/>
+          </svg>
+          <span>Preferences</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- Main Compose Panel -->
+      <section class="card compose-card">
+        <div class="compose-header">
+          <div class="segmented-pivot" role="tablist" aria-label="Input Source">
+            <label class="pivot-item">
+              <input type="radio" name="src" value="box" checked />
+              <span class="pivot-label">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M14 3H2a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1zM2 2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H2zm2 3h1v1H4V5zm2 0h1v1H6V5zm2 0h1v1H8V5zm2 0h1v1h-1V5zm2 0h1v1h-1V5zM4 7h1v1H4V7zm2 0h1v1H6V7zm2 0h1v1H8V7zm2 0h1v1h-1V7zm2 0h1v1h-1V7zM4 9h8v1H4V9z"/></svg>
+                Text Box
+              </span>
+            </label>
+            <label class="pivot-item">
+              <input type="radio" name="src" value="clipboard" />
+              <span class="pivot-label">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg>
+                Type Clipboard
+              </span>
+            </label>
+          </div>
+
+          <div class="meta" id="count">0 characters</div>
+        </div>
+
+        <textarea id="text" spellcheck="false" placeholder="Enter or paste text to type into the target field..."></textarea>
+
+        <div class="actions">
+          <button id="start" class="btn btn-primary">Start typing</button>
+          <button id="pause" class="btn btn-secondary" disabled>Pause</button>
+          <button id="stop" class="btn btn-secondary" disabled>Stop</button>
+          <button id="toMini" type="button" class="btn btn-subtle" title="Open floating mini-bar overlay">Mini-Bar</button>
+          <button id="toTray" class="btn btn-subtle" title="Minimize Typeflow to system tray">Hide to Tray</button>
+          <span class="hint"><kbd>F8</kbd> types/pauses • <kbd>Esc</kbd> stops • <kbd>X</kbd> hides to tray</span>
+        </div>
+
+        <div class="infobar" id="status" role="status" aria-live="polite">
+          <div class="progress-bar"><div id="fill" class="progress-fill"></div></div>
+          <div class="infobar-row">
+            <span class="status-dot" id="statusDot"></span>
+            <p id="statusText">Ready.</p>
+          </div>
+          <div class="analytics-bar" id="analyticsBar">
+            <div class="analytics-item wpm-badge" id="wpmBadge" title="Simulated speed (Words Per Minute)">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2zM0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8z"/>
+                <path d="M7.5 4.5v3.293l2.146 2.147a.5.5 0 0 0 .708-.708L8.5 7.293V4.5a.5.5 0 0 0-1 0z"/>
+              </svg>
+              <span id="liveWpm">0 WPM</span>
+            </div>
+            <div class="analytics-item eta-item" id="etaItem" title="Estimated time remaining">
+              <span class="analytics-label">ETA:</span>
+              <span id="liveEta">--</span>
+            </div>
+            <div class="analytics-item typo-metric" id="typoMetric" title="Simulated mistakes corrected">
+              <span class="analytics-label">Typos:</span>
+              <span id="liveTypos">0</span>
+            </div>
+            <div class="analytics-item pct-item" id="pctItem">
+              <span id="livePct">0%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Side Configuration Panel -->
+      <aside class="side-panel">
+        <section class="card config-card">
+          <div class="card-header">
+            <h2>Typing Controls</h2>
+          </div>
+          <div class="field-row target-window-row">
+            <label for="targetWindow">Target app</label>
+            <div class="target-select-wrapper">
+              <select id="targetWindow" class="win-select">
+                <option value="0">Auto-detect active window</option>
+              </select>
+              <button id="refreshWindows" type="button" class="btn btn-subtle btn-icon" title="Refresh open windows">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor">
+                  <path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2v1z"/>
+                  <path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="field-row personality-row">
+            <label for="personalitySelect">Personality</label>
+            <select id="personalitySelect" class="win-select">
+              <option value="beginner">🐣 Beginner (25-40 WPM)</option>
+              <option value="normal">👤 Normal (45-65 WPM - Default)</option>
+              <option value="intermediate">⚡ Intermediate (75-95 WPM)</option>
+              <option value="pro">🚀 Pro Developer (110-140+ WPM)</option>
+              <option value="custom">⚙️ Custom (Tailored)</option>
+            </select>
+          </div>
+          <div class="field-row" id="customGapRow">
+            <label for="min">Fastest gap</label>
+            <div class="input-with-unit">
+              <input id="min" type="number" min="0" max="2000" />
+              <span class="unit">ms</span>
+            </div>
+          </div>
+          <div class="field-row" id="customGapMaxRow">
+            <label for="max">Slowest gap</label>
+            <div class="input-with-unit">
+              <input id="max" type="number" min="0" max="2000" />
+              <span class="unit">ms</span>
+            </div>
+          </div>
+          <div class="switch-row">
+            <label for="typo">Simulate mistakes & backspaces</label>
+            <input id="typo" type="checkbox" role="switch" class="win-switch" />
+          </div>
+          <div class="field-row typo-rate-row" id="typoRateRow">
+            <label for="typoRate">Typo chance</label>
+            <div class="input-with-unit">
+              <input id="typoRate" type="number" min="1" max="15" value="3" />
+              <span class="unit">%</span>
+            </div>
+          </div>
+          <div class="config-footer-hint">
+            <span>More options in </span>
+            <button id="quickSettingsLink" type="button" class="btn-inline-link">Preferences ⚙️</button>
+          </div>
+        </section>
+
+        <section class="card snippets-card">
+          <div class="card-header snippets-header">
+            <h2>Snippets Library</h2>
+            <div class="snippets-actions">
+              <button id="snipImport" type="button" class="btn btn-subtle btn-xs" title="Import snippets from JSON file">Import</button>
+              <button id="snipExport" type="button" class="btn btn-subtle btn-xs" title="Export snippets to JSON file">Export</button>
+            </div>
+          </div>
+          <div class="template-tags-panel">
+            <span class="template-tags-title">Template Tokens (click to insert):</span>
+            <div class="template-tags-list">
+              <button type="button" class="tag-pill" data-tag="{{date}}" title="Today's date (YYYY-MM-DD)">{{date}}</button>
+              <button type="button" class="tag-pill" data-tag="{{time}}" title="Current time (HH:MM:SS)">{{time}}</button>
+              <button type="button" class="tag-pill" data-tag="{{datetime}}" title="Full timestamp">{{datetime}}</button>
+              <button type="button" class="tag-pill" data-tag="{{clipboard}}" title="Active clipboard content">{{clipboard}}</button>
+              <button type="button" class="tag-pill" data-tag="{{uuid}}" title="Random UUIDv4">{{uuid}}</button>
+              <button type="button" class="tag-pill" data-tag="{{random_int:1000:9999}}" title="Random integer">{{random_int:1000:9999}}</button>
+              <button type="button" class="tag-pill" data-tag="{{pause:2000}}" title="Pause typing for 2 seconds">{{pause:2000}}</button>
+            </div>
+          </div>
+          <div class="save-snippet-group">
+            <input id="snipName" type="text" placeholder="Snippet name..." maxlength="40" class="win-input" />
+            <button id="snipSave" class="btn btn-secondary">Save Text</button>
+          </div>
+          <ul id="snippets" class="snippet-list"></ul>
+          <p class="empty" id="snipEmpty">No snippets saved. Click "Save Text" to store templates.</p>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Settings Dialog Modal -->
+  <div id="settingsModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-labelledby="settingsModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" class="modal-icon">
+            <path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z"/>
+            <path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115l.094-.319z"/>
+          </svg>
+          <h2 id="settingsModalTitle">Preferences & Settings</h2>
+        </div>
+        <button id="closeSettings" type="button" class="btn btn-subtle btn-icon modal-close-btn" title="Close Settings (Esc)">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab active" data-tab="tab-personalities">🎭 Personalities</button>
+        <button type="button" class="modal-tab" data-tab="tab-safety">🛡 Safety & Windows</button>
+        <button type="button" class="modal-tab" data-tab="tab-authenticity">🧠 Authenticity</button>
+        <button type="button" class="modal-tab" data-tab="tab-ide">💻 Smart IDE</button>
+        <button type="button" class="modal-tab" data-tab="tab-audio">🔊 Mechanical Audio</button>
+        <button type="button" class="modal-tab" data-tab="tab-guide">📖 How It Works</button>
+        <button type="button" class="modal-tab" data-tab="tab-privacy">🔒 Privacy Policy</button>
+        <button type="button" class="modal-tab" data-tab="tab-about">ℹ️ About</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Tab 0: Typing Personalities -->
+        <div class="modal-tab-pane active" id="tab-personalities">
+          <div class="personalities-header">
+            <h3>Typing Personalities (Personas)</h3>
+            <p>Select an authentic typing behavior pattern that suits your workload. Adjusting individual timing sliders or typo settings automatically transitions your profile to <strong>Custom</strong>.</p>
+          </div>
+
+          <div class="persona-grid">
+            <!-- Beginner Card -->
+            <div class="persona-card" data-personality="beginner" role="button" tabindex="0">
+              <div class="persona-card-header">
+                <div class="persona-card-icon">🐣</div>
+                <div class="persona-card-titles">
+                  <div class="persona-card-title-row">
+                    <span class="persona-card-title">Beginner</span>
+                    <span class="persona-speed-badge">25-40 WPM</span>
+                  </div>
+                  <span class="persona-tagline">Hesitant keystrokes, frequent typos & thoughtful pauses</span>
+                </div>
+                <div class="persona-check" aria-hidden="true">✓</div>
+              </div>
+              <div class="persona-specs">
+                <span class="persona-spec-tag">140-280ms delays</span>
+                <span class="persona-spec-tag">6.5% typo rate</span>
+                <span class="persona-spec-tag">Thought pauses</span>
+                <span class="persona-spec-tag">Quiet Laptop Audio</span>
+              </div>
+            </div>
+
+            <!-- Normal (Default) Card -->
+            <div class="persona-card active" data-personality="normal" role="button" tabindex="0">
+              <div class="persona-card-header">
+                <div class="persona-card-icon">👤</div>
+                <div class="persona-card-titles">
+                  <div class="persona-card-title-row">
+                    <span class="persona-card-title">Normal</span>
+                    <span class="persona-default-pill">DEFAULT</span>
+                    <span class="persona-speed-badge">45-65 WPM</span>
+                  </div>
+                  <span class="persona-tagline">Natural conversational pace with authentic human variance</span>
+                </div>
+                <div class="persona-check" aria-hidden="true">✓</div>
+              </div>
+              <div class="persona-specs">
+                <span class="persona-spec-tag">75-160ms delays</span>
+                <span class="persona-spec-tag">3.5% typo rate</span>
+                <span class="persona-spec-tag">Word bursts</span>
+                <span class="persona-spec-tag">Brown Switch Audio</span>
+              </div>
+            </div>
+
+            <!-- Intermediate Card -->
+            <div class="persona-card" data-personality="intermediate" role="button" tabindex="0">
+              <div class="persona-card-header">
+                <div class="persona-card-icon">⚡</div>
+                <div class="persona-card-titles">
+                  <div class="persona-card-title-row">
+                    <span class="persona-card-title">Intermediate</span>
+                    <span class="persona-speed-badge">75-95 WPM</span>
+                  </div>
+                  <span class="persona-tagline">Brisk, fluid touch-typing with quick typo corrections</span>
+                </div>
+                <div class="persona-check" aria-hidden="true">✓</div>
+              </div>
+              <div class="persona-specs">
+                <span class="persona-spec-tag">45-100ms delays</span>
+                <span class="persona-spec-tag">2.0% typo rate</span>
+                <span class="persona-spec-tag">Word bursts</span>
+                <span class="persona-spec-tag">Red Switch Audio</span>
+              </div>
+            </div>
+
+            <!-- Pro Developer Card -->
+            <div class="persona-card" data-personality="pro" role="button" tabindex="0">
+              <div class="persona-card-header">
+                <div class="persona-card-icon">🚀</div>
+                <div class="persona-card-titles">
+                  <div class="persona-card-title-row">
+                    <span class="persona-card-title">Pro Developer</span>
+                    <span class="persona-speed-badge">110-140+ WPM</span>
+                  </div>
+                  <span class="persona-tagline">Blazing speed, rapid flow-state bursts & precision cadence</span>
+                </div>
+                <div class="persona-check" aria-hidden="true">✓</div>
+              </div>
+              <div class="persona-specs">
+                <span class="persona-spec-tag">20-55ms delays</span>
+                <span class="persona-spec-tag">0.8% rare typos</span>
+                <span class="persona-spec-tag">Continuous flow</span>
+                <span class="persona-spec-tag">Blue Switch Audio</span>
+              </div>
+            </div>
+
+            <!-- Custom Card -->
+            <div class="persona-card" data-personality="custom" role="button" tabindex="0">
+              <div class="persona-card-header">
+                <div class="persona-card-icon">⚙️</div>
+                <div class="persona-card-titles">
+                  <div class="persona-card-title-row">
+                    <span class="persona-card-title">Custom</span>
+                    <span class="persona-speed-badge">Tailored</span>
+                  </div>
+                  <span class="persona-tagline">User-defined timing, typo rates, and authenticity settings</span>
+                </div>
+                <div class="persona-check" aria-hidden="true">✓</div>
+              </div>
+              <div class="persona-specs">
+                <span class="persona-spec-tag">Manual sliders</span>
+                <span class="persona-spec-tag">Custom delays</span>
+                <span class="persona-spec-tag">Custom typo rate</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 1: Safety & Windows -->
+        <div class="modal-tab-pane" id="tab-safety">
+          <div class="field-row">
+            <div>
+              <label for="cd" class="setting-title">Target start countdown</label>
+              <span class="setting-desc">Delay before typing starts to let you switch or prepare</span>
+            </div>
+            <div class="input-with-unit">
+              <input id="cd" type="number" min="0" max="30" />
+              <span class="unit">sec</span>
+            </div>
+          </div>
+          <div class="switch-row">
+            <div>
+              <label for="click" class="setting-title">Click under cursor first</label>
+              <span class="setting-desc">Left-clicks target point to establish focus before typing</span>
+            </div>
+            <input id="click" type="checkbox" role="switch" class="win-switch" />
+          </div>
+          <div class="switch-row">
+            <div>
+              <label for="lockTarget" class="setting-title">Lock focus & refocus target</label>
+              <span class="setting-desc">Automatically restores and locks focus to target window</span>
+            </div>
+            <input id="lockTarget" type="checkbox" role="switch" class="win-switch" />
+          </div>
+          <div class="switch-row">
+            <div>
+              <label for="stealthCapture" class="setting-title">Invisible to screen recordings (Stealth)</label>
+              <span class="setting-desc">Hides Typeflow from Zoom, Teams, Meet, Discord, Loom & OBS</span>
+            </div>
+            <input id="stealthCapture" type="checkbox" role="switch" class="win-switch" />
+          </div>
+        </div>
+
+        <!-- Tab 2: Authenticity -->
+        <div class="modal-tab-pane" id="tab-authenticity">
+          <div class="switch-row">
+            <div>
+              <label for="rhythm" class="setting-title">Natural human rhythm & pauses</label>
+              <span class="setting-desc">Subtle micro-pauses after punctuation and word ends</span>
+            </div>
+            <input id="rhythm" type="checkbox" role="switch" class="win-switch" />
+          </div>
+          <div class="switch-row">
+            <div>
+              <label for="breaks" class="setting-title">Multi-second thinking breaks (1.8s–4s)</label>
+              <span class="setting-desc">Simulates periodic human pauses to reflect every 3 to 6 lines</span>
+            </div>
+            <input id="breaks" type="checkbox" role="switch" class="win-switch" />
+          </div>
+          <div class="switch-row">
+            <div>
+              <label for="wordBursts" class="setting-title">Flow state & keyword bursts</label>
+              <span class="setting-desc">Accelerates on familiar keywords (function, const, return)</span>
+            </div>
+            <input id="wordBursts" type="checkbox" role="switch" class="win-switch" />
+          </div>
+          <div class="switch-row">
+            <div>
+              <label for="casingSlips" class="setting-title">Shift key & casing slips</label>
+              <span class="setting-desc">Simulates accidental double capital (THe -> backspace -> The)</span>
+            </div>
+            <input id="casingSlips" type="checkbox" role="switch" class="win-switch" />
+          </div>
+        </div>
+
+        <!-- Tab 3: Smart IDE & Code -->
+        <div class="modal-tab-pane" id="tab-ide">
+          <div class="switch-row">
+            <div>
+              <label for="ideMode" class="setting-title">Smart IDE Mode (auto-indent & brackets)</label>
+              <span class="setting-desc">Compensates for code editors' auto-indents and closing braces</span>
+            </div>
+            <input id="ideMode" type="checkbox" role="switch" class="win-switch" />
+          </div>
+          <div class="field-row ide-size-row" id="ideSizeRow">
+            <div>
+              <label for="ideIndentSize" class="setting-title">Indent step size</label>
+              <span class="setting-desc">Spacing convention used by your target code editor</span>
+            </div>
+            <select id="ideIndentSize" class="win-select">
+              <option value="auto">Auto-detect (2 or 4)</option>
+              <option value="4">4 spaces</option>
+              <option value="2">2 spaces</option>
+              <option value="tab">Tab</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <div>
+              <label for="nl" class="setting-title">Line break behavior</label>
+              <span class="setting-desc">How newlines in your text should be transmitted</span>
+            </div>
+            <select id="nl" class="win-select">
+              <option value="enter">Press Enter</option>
+              <option value="space">Type a space</option>
+              <option value="skip">Skip them</option>
+            </select>
+          </div>
+          <div class="switch-row">
+            <div>
+              <label for="fontLigatures" class="setting-title">Code font ligatures (&lt;= → ≤, == → ≡)</label>
+              <span class="setting-desc">Visually combines operator pairs in the text box without changing typed characters</span>
+            </div>
+            <input id="fontLigatures" type="checkbox" role="switch" class="win-switch" />
+          </div>
+        </div>
+
+        <!-- Tab 4: Mechanical Audio -->
+        <div class="modal-tab-pane" id="tab-audio">
+          <div class="switch-row">
+            <div>
+              <label for="soundFx" class="setting-title">Mechanical keyboard sounds</label>
+              <span class="setting-desc">Procedural Web Audio acoustic feedback on keystrokes</span>
+            </div>
+            <input id="soundFx" type="checkbox" role="switch" class="win-switch" />
+          </div>
+          <div class="sound-config-group" id="soundGroup">
+            <div class="field-row sound-row">
+              <div>
+                <label for="soundProfile" class="setting-title">Switch profile</label>
+                <span class="setting-desc">Acoustic mechanical switch model</span>
+              </div>
+              <select id="soundProfile" class="win-select">
+                <option value="blue">Cherry MX Blue (Clicky)</option>
+                <option value="brown">Cherry MX Brown (Tactile)</option>
+                <option value="red">Cherry MX Red (Linear)</option>
+                <option value="laptop">Laptop Chiclet</option>
+              </select>
+            </div>
+            <div class="field-row sound-row">
+              <div>
+                <label for="soundVolume" class="setting-title">Volume</label>
+                <span class="setting-desc">Playback loudness</span>
+              </div>
+              <div class="slider-with-val">
+                <input id="soundVolume" type="range" min="5" max="100" value="40" class="win-range" />
+                <span id="soundVolumeVal" class="unit">40%</span>
+              </div>
+            </div>
+            <div class="field-row sound-test-row">
+              <div>
+                <span class="setting-title">Preview acoustic response</span>
+                <span class="setting-desc">Listen to sample key clicks</span>
+              </div>
+              <button id="testSoundBtn" type="button" class="btn btn-secondary btn-xs">Test Sound ♫</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 5: How It Works & User Guide -->
+        <div class="modal-tab-pane" id="tab-guide">
+          <div class="info-card">
+            <div class="info-card-header">
+              <span class="info-card-badge">Overview</span>
+              <h3>What is Typeflow?</h3>
+            </div>
+            <p>Typeflow is a hardware-level keystroke emulation application for Windows. While traditional clipboard pasting (<kbd>Ctrl</kbd>+<kbd>V</kbd>) produces instant bulk injection events that are frequently detected or outright disabled by remote desktop sessions, virtual machines, Citrix clients, and secured web portals, Typeflow generates genuine low-level keyboard scan-codes just like physical fingers typing on a real keyboard.</p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-header">
+              <span class="info-card-badge">Workflow</span>
+              <h3>How to Use in 4 Steps</h3>
+            </div>
+            <ol class="info-steps">
+              <li>
+                <strong>Provide your text:</strong> Enter or paste text into the <em>Text Box</em>, or select <em>Type Clipboard</em>.
+              </li>
+              <li>
+                <strong>Select target application:</strong> In <em>Target app</em>, select your destination window (e.g., VS Code, Notepad, VM, browser) or leave as <em>Auto-detect</em>.
+              </li>
+              <li>
+                <strong>Start typing:</strong> Click <strong>Start typing</strong> or press global hotkey <kbd>F8</kbd>. A 3-second countdown gives you time to position the cursor.
+              </li>
+              <li>
+                <strong>Pause or stop:</strong> Press <kbd>F8</kbd> to pause or resume at any time. Press <kbd>Esc</kbd> to stop immediately.
+              </li>
+            </ol>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-header">
+              <span class="info-card-badge">Capabilities</span>
+              <h3>Intelligent Typing Engines</h3>
+            </div>
+            <div class="feature-grid">
+              <div class="feature-item">
+                <strong>🛡 Active Window Safety Shield:</strong> Freezes typing in &lt;0.2ms if focus leaves your target window—never leaking text into chat applications.
+              </div>
+              <div class="feature-item">
+                <strong>🧠 Authentic Human Pacing:</strong> 35% speedup bursts on familiar keywords, natural micro-pauses, and simulated Shift casing slips (<kbd>THe</kbd> &rarr; <kbd>The</kbd>).
+              </div>
+              <div class="feature-item">
+                <strong>💻 Smart IDE Indentation:</strong> Automatically detects editor auto-indent steps (2-space, 4-space, tabs) and erases phantom closing brackets (<kbd>}</kbd>).
+              </div>
+              <div class="feature-item">
+                <strong>🔒 Stealth Recording Invisibility:</strong> Hides Typeflow from screen recordings and screen shares (Zoom, Teams, Meet, Discord, OBS, Loom).
+              </div>
+              <div class="feature-item">
+                <strong>⚡ Dynamic Macro Templates:</strong> Interpolate runtime values like <code>{{date}}</code>, <code>{{time}}</code>, <code>{{uuid}}</code>, <code>{{clipboard}}</code>, and exact pauses like <code>{{pause:2000}}</code>.
+              </div>
+              <div class="feature-item">
+                <strong>🔊 Mechanical Synthesizer:</strong> Procedurally generates acoustic clicks for 4 mechanical switch profiles (Cherry MX Blue, Brown, Red, Laptop Chiclet).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 6: Privacy Policy -->
+        <div class="modal-tab-pane" id="tab-privacy">
+          <div class="privacy-highlight-box">
+            <div class="privacy-icon-pill">
+              <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M8 0c-.69 0-1.843.265-2.928.56-1.11.3-2.229.655-2.887.87a1.54 1.54 0 0 0-1.044 1.262c-.596 4.477.787 7.795 2.464 9.99 1.579 2.062 3.486 3.064 4.195 3.298a.5.5 0 0 0 .399 0c.71-.234 2.616-1.236 4.196-3.298 1.676-2.195 3.06-5.513 2.463-9.99a1.54 1.54 0 0 0-1.044-1.263 62.467 62.467 0 0 0-2.887-.87C9.843.266 8.69 0 8 0zm0 1.054c.732 0 1.83.26 2.87.545 1.057.29 2.148.636 2.72.824a.54.54 0 0 1 .37.442c.548 4.12-.72 7.17-2.26 9.186-1.42 1.856-3.11 2.766-3.7 2.99a9.55 9.55 0 0 1-3.7-2.99c-1.54-2.016-2.808-5.066-2.26-9.186a.54.54 0 0 1 .37-.442c.572-.188 1.663-.534 2.72-.824 1.04-.285 2.138-.545 2.87-.545z"/>
+                <path d="M10.854 5.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 7.793l2.646-2.647a.5.5 0 0 1 .708 0z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 style="margin:0 0 4px;font-size:14px;color:var(--win-text-primary);">100% Local & Offline Guarantee</h3>
+              <p style="margin:0;font-size:12px;color:var(--win-text-secondary);">Typeflow requires zero network access, contains no trackers, and operates completely offline.</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <h3>Zero Telemetry, Tracking & Analytics</h3>
+            <p>Typeflow collects exactly <strong>zero telemetry, usage metrics, crash reports, or analytics</strong>. There are no advertising IDs, fingerprinting scripts, or remote server connections. Your typing habits and documents are strictly confidential.</p>
+          </div>
+
+          <div class="info-card">
+            <h3>Local Storage & User Ownership</h3>
+            <p>All saved snippets, configurations, and input drafts remain exclusively on your local computer storage at:</p>
+            <code class="code-pill">%APPDATA%\typeflow\typeflow.json</code>
+            <p style="margin-top:8px;">You can review, export, back up, or permanently delete this file at any time. No cloud accounts or sync services are ever used.</p>
+          </div>
+
+          <div class="info-card">
+            <h3>Clipboard & Window Monitoring Boundaries</h3>
+            <p><strong>System Clipboard:</strong> Read only when you explicitly select "Type Clipboard" or include the <code>{{clipboard}}</code> dynamic macro token. The clipboard is never polled or monitored in the background.</p>
+            <p style="margin-top:8px;"><strong>Active Window Protection:</strong> The native safety process (<code>winguard.exe</code>) uses standard Win32 APIs (<code>GetForegroundWindow</code>) strictly to verify that the active window matches your designated target. It does not inspect window contents, log keystrokes, or intercept interactions outside Typeflow.</p>
+          </div>
+
+          <div class="info-card">
+            <h3>Least Privilege Architecture</h3>
+            <p>Typeflow runs as a standard desktop application with normal user rights. It requires no administrator elevation, installs no kernel drivers, and alters no system registry settings.</p>
+          </div>
+        </div>
+
+        <!-- Tab 7: About Typeflow -->
+        <div class="modal-tab-pane" id="tab-about">
+          <div class="about-hero">
+            <img src="../assets/icon.png" alt="Typeflow logo" class="about-hero-logo" />
+            <h2 class="about-hero-title">Typeflow Desktop</h2>
+            <div class="about-hero-badges">
+              <span class="badge">Version 0.1.0</span>
+              <span class="badge status-badge">Production Ready</span>
+              <span class="badge">Windows x64</span>
+            </div>
+            <p class="about-hero-desc">Hardware-level typing emulation with sub-millisecond active window safety shielding and authentic human pacing.</p>
+          </div>
+
+          <div class="spec-table">
+            <div class="spec-row">
+              <span class="spec-label">Application Version</span>
+              <span class="spec-val">0.1.0 (Build 2026.11)</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">Runtime Engine</span>
+              <span class="spec-val">Electron 33.4.11 • Node 20.18.0 • Chromium 130</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">Input Simulator</span>
+              <span class="spec-val">Nut.js 4.2 Hardware Keystroke Driver</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">Safety Shield</span>
+              <span class="spec-val">WinGuard 1.0 (Native C# P/Invoke)</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">Sound Synthesizer</span>
+              <span class="spec-val">Procedural Web Audio API (Zero audio assets)</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">License</span>
+              <span class="spec-val">MIT Open Source License</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">Local Data Storage</span>
+              <span class="spec-val spec-path" id="dataPathText">%APPDATA%\typeflow\typeflow.json</span>
+            </div>
+          </div>
+
+          <div class="about-actions-row">
+            <button id="openDataFolderBtn" type="button" class="btn btn-secondary btn-sm">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M.54 3.87.5 3a2 2 0 0 1 2-2h3.672a2 2 0 0 1 1.414.586l.828.828A2 2 0 0 0 9.828 3h3.982a2 2 0 0 1 1.992 2.181l-.637 7A2 2 0 0 1 13.174 14H2.826a2 2 0 0 1-1.991-1.819l-.637-7a1.99 1.99 0 0 1 .342-1.31zM2.19 4a1 1 0 0 0-.996 1.09l.637 7a1 1 0 0 0 .995.91h10.348a1 1 0 0 0 .995-.91l.637-7A1 1 0 0 0 13.81 4H2.19zm4.69-1.707A1 1 0 0 0 6.172 2H2.5a1 1 0 0 0-1 .981l.006.139C1.72 3.042 1.95 3 2.19 3h11.62c.24 0 .47.042.684.12l.006-.139A1 1 0 0 0 13.5 2H9.828a1 1 0 0 0-.707-.293l-.828-.828A1 1 0 0 0 7.586 1H7.5a1 1 0 0 0-.62.293z"/>
+              </svg>
+              <span>Open Data Folder</span>
+            </button>
+            <button id="copyAboutInfoBtn" type="button" class="btn btn-subtle btn-sm">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+                <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+              </svg>
+              <span>Copy Version Info</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <span class="modal-footer-hint">Settings are automatically saved</span>
+        <button id="closeSettingsBtn" type="button" class="btn btn-primary">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="sound.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

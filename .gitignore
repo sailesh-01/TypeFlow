@@ -1,0 +1,12 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# Local scratch & test artifacts
+scratch/
+
+# Editor & OS files
+.vscode/
+.DS_Store
+Thumbs.db
+*.log

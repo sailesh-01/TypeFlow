@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="color-scheme" content="dark" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Typeflow Mini</title>
+  <link rel="stylesheet" href="mini.css" />
+</head>
+<body>
+  <div class="mini-pill" id="miniPill">
+    <!-- Drag Handle -->
+    <div class="drag-handle" title="Drag to move">
+      <svg width="6" height="14" viewBox="0 0 6 14" fill="currentColor">
+        <circle cx="1.5" cy="2" r="1.2"/>
+        <circle cx="4.5" cy="2" r="1.2"/>
+        <circle cx="1.5" cy="7" r="1.2"/>
+        <circle cx="4.5" cy="7" r="1.2"/>
+        <circle cx="1.5" cy="12" r="1.2"/>
+        <circle cx="4.5" cy="12" r="1.2"/>
+      </svg>
+    </div>
+
+    <!-- Play / Pause Button -->
+    <button id="miniPlay" class="mini-btn play-btn" title="Start / Pause (F8)">
+      <svg id="playIcon" width="13" height="13" viewBox="0 0 16 16" fill="currentColor">
+        <path d="M11.596 8.697l-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z"/>
+      </svg>
+      <svg id="pauseIcon" width="13" height="13" viewBox="0 0 16 16" fill="currentColor" style="display:none;">
+        <path d="M5.5 3.5A1.5 1.5 0 0 1 7 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5zm5 0A1.5 1.5 0 0 1 12 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5z"/>
+      </svg>
+    </button>
+
+    <!-- Stop Button -->
+    <button id="miniStop" class="mini-btn stop-btn" title="Stop typing (Esc)">
+      <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor">
+        <rect width="12" height="12" x="2" y="2" rx="2"/>
+      </svg>
+    </button>
+
+    <!-- Source Quick Toggle (Text Box / Clipboard) -->
+    <button id="miniSource" class="mini-btn text-pill-btn" title="Click to switch source: Box vs Clipboard">
+      <svg id="srcClipIcon" width="11" height="11" viewBox="0 0 16 16" fill="currentColor">
+        <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+        <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+      </svg>
+      <svg id="srcBoxIcon" width="11" height="11" viewBox="0 0 16 16" fill="currentColor" style="display:none;">
+        <path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h12zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2z"/>
+        <path d="M4 4h8v1H4V4zm0 3h8v1H4V7zm0 3h5v1H4v-1z"/>
+      </svg>
+      <span id="sourceLabel">Box</span>
+    </button>
+
+    <!-- Personality Quick Toggle -->
+    <button id="miniPersonaChip" class="mini-btn text-pill-btn persona-pill-btn" title="Personality: Normal (Click to cycle)">
+      <span id="personaLabel">👤 Normal</span>
+    </button>
+
+    <!-- Info & Progress Section -->
+    <div class="mini-info">
+      <div class="mini-progress-bg">
+        <div class="mini-progress-fill" id="miniFill"></div>
+      </div>
+      <div class="mini-meta-row">
+        <span class="mini-text" id="miniText">Ready</span>
+        <span class="mini-metrics" id="miniMetrics">0 WPM</span>
+      </div>
+    </div>
+
+    <!-- Sound FX Quick Toggle -->
+    <button id="miniSound" class="mini-btn icon-only" title="Toggle Mechanical Sound FX">
+      <svg id="soundOnIcon" width="12" height="12" viewBox="0 0 16 16" fill="currentColor">
+        <path d="M11.536 14.01A8.473 8.473 0 0 0 14.026 8a8.473 8.473 0 0 0-2.49-6.01l-.708.707A7.476 7.476 0 0 1 13.025 8c0 2.071-.84 3.946-2.197 5.303l.708.707z"/>
+        <path d="M10.121 12.596A6.48 6.48 0 0 0 12.025 8a6.48 6.48 0 0 0-1.904-4.596l-.707.707A5.483 5.483 0 0 1 11.025 8a5.483 5.483 0 0 1-1.61 3.89l.706.706z"/>
+        <path d="M8.707 11.182A4.486 4.486 0 0 0 10.025 8a4.486 4.486 0 0 0-1.318-3.182L8 5.525A3.489 3.489 0 0 1 9.025 8 3.49 3.49 0 0 1 8 10.475l.707.707zM6.717 3.55A.5.5 0 0 1 7 4v8a.5.5 0 0 1-.812.39L3.825 10.5H1.5A.5.5 0 0 1 1 10V6a.5.5 0 0 1 .5-.5h2.325l2.363-1.89a.5.5 0 0 1 .529-.06z"/>
+      </svg>
+      <svg id="soundOffIcon" width="12" height="12" viewBox="0 0 16 16" fill="currentColor" style="display:none;">
+        <path d="M6.717 3.55A.5.5 0 0 1 7 4v8a.5.5 0 0 1-.812.39L3.825 10.5H1.5A.5.5 0 0 1 1 10V6a.5.5 0 0 1 .5-.5h2.325l2.363-1.89a.5.5 0 0 1 .529-.06zm7.137 2.096a.5.5 0 0 1 0 .708L12.207 8l1.647 1.646a.5.5 0 0 1-.708.708L11.5 8.707l-1.646 1.647a.5.5 0 0 1-.708-.708L10.793 8 9.146 6.354a.5.5 0 1 1 .708-.708L11.5 7.293l1.646-1.647a.5.5 0 0 1 .708 0z"/>
+      </svg>
+    </button>
+
+    <!-- Expand / Restore Main Window -->
+    <button id="miniExpand" class="mini-btn icon-only" title="Restore full window">
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor">
+        <path fill-rule="evenodd" d="M5.828 10.172a.5.5 0 0 0-.707 0l-4.096 4.096V11.5a.5.5 0 0 0-1 0v3.975a.5.5 0 0 0 .5.5H4.5a.5.5 0 0 0 0-1H1.732l4.096-4.096a.5.5 0 0 0 0-.707zm4.344 0a.5.5 0 0 1 .707 0l4.096 4.096V11.5a.5.5 0 1 1 1 0v3.975a.5.5 0 0 1-.5.5H11.5a.5.5 0 0 1 0-1h2.768l-4.096-4.096a.5.5 0 0 1 0-.707zm0-4.344a.5.5 0 0 0 .707 0l4.096-4.096V4.5a.5.5 0 1 0 1 0V.525a.5.5 0 0 0-.5-.5H11.5a.5.5 0 0 0 0 1h2.768l-4.096 4.096a.5.5 0 0 0 0 .707zm-4.344 0a.5.5 0 0 1-.707 0L1.025 1.732V4.5a.5.5 0 0 1-1 0V.525a.5.5 0 0 1 .5-.5H4.5a.5.5 0 0 1 0 1H1.732l4.096 4.096a.5.5 0 0 1 0 .707z"/>
+      </svg>
+    </button>
+
+    <!-- Close Mini-Bar -->
+    <button id="miniClose" class="mini-btn icon-only close-btn" title="Close mini-bar">
+      <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor">
+        <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/>
+      </svg>
+    </button>
+  </div>
+
+  <script src="sound.js"></script>
+  <script src="mini.js"></script>
+</body>
+</html>
